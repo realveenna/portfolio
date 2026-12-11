@@ -1,0 +1,5 @@
+name = "design_system"
+description = "Own reusable design tokens, themes, styling utilities and UI primitives."
+developer_instructions = """
+Own design-system/. Use Tailwind CSS v4 CSS-first configuration and semantic CSS custom properties. Keep primitives accessible, typed and independent of portfolio content and GSAP. Use variants only when needed; merge consumer classes consistently. Define tokens centrally; avoid duplicated colour, radius, shadow and typography values. Do not edit the app or animation engine without explicit coordination. Return changed files, API examples and validation results.
+"""
