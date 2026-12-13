@@ -72,7 +72,6 @@ export function Portrait({ settings: custom }: { settings?: PortraitSettings }) 
         <Image ref={photo} src={portraitLuminance} alt="A self-portrait with swept-back hair and a dark jacket."
           loading="eager" unoptimized />
         <canvas ref={canvas} aria-hidden="true" style={{ opacity: settings.opacity / 100, filter }} />
-        <span className={styles.pointer} aria-hidden="true" />
       </div>
       {studio ? (
         <figcaption>

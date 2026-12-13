@@ -1,6 +1,23 @@
 @import "tailwindcss";
 @import "../design-system/index.css";
 
+/* Pointer capture can move the hit point outside the original control.
+   Keep the entire document consistent until the visitor layer hands back. */
+html[data-visitor-pointer],
+html[data-visitor-pointer] *,
+html[data-visitor-pointer] *::before,
+html[data-visitor-pointer] *::after {
+  cursor: none !important;
+}
+
+html[data-visitor-pointer] input[type="range"]::-webkit-slider-thumb {
+  cursor: none !important;
+}
+
+html[data-visitor-pointer] input[type="range"]::-moz-range-thumb {
+  cursor: none !important;
+}
+
 @layer base {
   body {
     background: var(--background);

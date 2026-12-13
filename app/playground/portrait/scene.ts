@@ -136,7 +136,6 @@ export function mountPortrait(
 
   function clearInput() {
     pointer = ripple = null;
-    canvas.removeAttribute("data-pointing");
   }
 
   function resetPoints() {
@@ -174,7 +173,6 @@ export function mountPortrait(
       cancelAnimationFrame(frame);
       frame = 0;
       pointer = null;
-      canvas.removeAttribute("data-pointing");
       report("paused");
     } else {
       report(elapsed === Infinity ? "ready" : "building");
@@ -204,16 +202,12 @@ export function mountPortrait(
   function move(event: PointerEvent, { vx, vy }: { vx: number; vy: number }) {
     if (paused || elapsed < Infinity || reduced.matches || event.pointerType === "touch") return;
     pointer = { ...local(event), speed: Math.min(1, Math.hypot(vx, vy) / 1200) };
-    canvas.parentElement?.style.setProperty("--dot-x", event.offsetX + "px");
-    canvas.parentElement?.style.setProperty("--dot-y", event.offsetY + "px");
-    canvas.dataset.pointing = "";
     schedule();
   }
 
   function leave() {
     if (!pointer) return;
     pointer = null;
-    canvas.removeAttribute("data-pointing");
     schedule();
   }
 

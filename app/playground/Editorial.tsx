@@ -1,5 +1,7 @@
-import { ArrowDown, Crosshair, MoveUpRight } from "lucide-react";
+import { ArrowDown, MoveUpRight } from "lucide-react";
 import { Button } from "@/design-system/components/Button";
+import { CardStudy } from "@/features/construction/CardStudy";
+import { CursorStudio } from "./CursorStudio";
 import { Portrait } from "./Portrait";
 import styles from "./editorial.module.css";
 
@@ -28,28 +30,8 @@ export function Cover({ landing = false }: { landing?: boolean }) {
 export function CursorStudy() {
   return (
     <>
-      <h2>Cursor states</h2>
-      <p className="text-secondary">
-        Choose a state to preview it on the grid. Your pointer stays native.
-      </p>
-      <fieldset className={styles.cursors}>
-        <legend className="sr-only">Cursor preview</legend>
-        {["Rest", "Moving", "Link", "Construction"].map((name, index) => (
-          <label key={name}>
-            <input type="radio" name="cursor" value={name} defaultChecked={index === 0} />
-            {name}
-          </label>
-        ))}
-        <div className={styles.stage} aria-hidden="true">
-          <span className={styles.marker}>
-            <MoveUpRight size={14} />
-            <Crosshair size={18} />
-          </span>
-        </div>
-      </fieldset>
-      <p className="text-caption font-technical text-secondary">
-        A small dot eases into place, opens on links and becomes a precise tool during construction.
-      </p>
+      <CardStudy />
+      <CursorStudio />
     </>
   );
 }

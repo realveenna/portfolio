@@ -44,12 +44,30 @@ The Milestone 1 hero at `/` shares the Cinematic treatment with the playground c
 
 In **Portrait Studio**, compare nine presets and tune the portrait, spread, mesh and background independently of the cover. Support keyboard adjustments, pause, resume, replay, reset, named local presets and validated JSON exchange. A failed import must leave the current settings intact. Keep a still preview under reduced motion.
 
+## Intentional construction and formation
+
+Every designed visual element must support an intentional way to form from an empty canvas. This permanent requirement applies to every milestone and to the independent toolkit. A viewer should be able to see how each element acquired its final shape, content and styling. Fades and slides can support that process but cannot be the entire construction.
+
+Choose the action to suit the element. Several simulated cursors may coordinate independent tasks. Background light, smoke, particles and other atmospheric effects may form organically without a cursor. Grow connections between settling points and form Rhythm Field bars along their waveform. Keep the finished composition stable as control passes to the visitor.
+
 ## Construction sequence
-1. Start the animated path on a blank canvas. Simulated cursors move and change tools to construct all card shells together.
-2. Select and position each shell. Show alignment guides, selection handles, coordinates and dimensions. Set width before height. Finish positioning, sizing and aligning **every** card before any content appears.
-3. Type the main heading character by character before secondary text. Apply card radii, fills, borders and shadows using the final tokens.
-4. Position each button, expand width then height and show alignment guides and handles. Adjust its radius or chamfer, draw its border where applicable, apply surface and text colours, type the label character by character and draw its SVG icon.
-5. Remove construction overlays and activate interactions, including the independent signature hover stroke.
+
+At `/playground` under **Cursor**, show the finished Card by default. Offer standalone, comparison, grouped and independent group scenes. Compare identical cards with shared parameters, selectable modes, independent replay and a shared start. Report stage, elapsed and completed seconds, active actions and visible tool counts per card.
+
+Apply sequential, simultaneous or staggered scheduling independently to elements, cards and groups. Start in reading order and preserve dependencies within each part. Sequential actions wait for the entire preceding action, including media. Concurrent actions may proceed while an earlier image loads. Respect cursor and action limits. Pause, resume, replay, cancel and skip must affect all participating tasks. Validate JSON before applying it and keep current settings on error.
+
+Give each simulated tool a stable configurable colour through tool changes. Match guides, selection handles, measurements and carets to its identity unless overridden. Keep labels off by default. Remove temporary colours and overlays at handoff.
+
+1. Start the animated path on a blank canvas. Simulated cursors move and change tools to construct shells according to the selected schedule.
+2. Select and position each shell. Show alignment guides, selection handles, coordinates and dimensions. Set width before height. Finish each card’s shell before revealing its content.
+3. Construct each shell with its token colours, borders and radii. Reserve the final internal layout before revealing content.
+4. Move the text tool to each text block. Type the main heading first, then supporting descriptions, captions and labels. Vary the character intervals and pause at word, punctuation and sentence boundaries. Follow the text with a blinking caret across line wraps without moving surrounding content.
+5. Extend dividers to length, trace SVG paths with a drawing tool where appropriate and form decorative shapes from their geometry.
+6. Position and size media frames, apply corner radii and reserve the intended aspect ratio. Show a theme-aware skeleton with subtle shimmer and minimal progress feedback while preparing an image.
+7. Build and style badge containers before typing their labels. Position each button, expand width then height and show alignment guides and handles. Adjust its radius or chamfer, draw its border where applicable, apply surface and text colours, type the label and draw its SVG icon.
+8. Reveal an image when both the sequence and the actual image are ready. Ease opacity, reduce blur and settle a small scale change. Remove the placeholder and progress indicator. Reuse the existing image request and avoid simulated upload controls.
+9. Finish with restrained, theme-aware lighting and shadows. Progressively adjust shadow opacity, blur, spread and offset. Use subtle text depth only where it improves the typography.
+10. Clear guides, handles, measurements and temporary effects. Let cursors exit naturally and activate normal interaction, including the independent signature hover stroke. No unfinished content should appear suddenly at handoff.
 
 Keep cursor actions believable and coordinated. Decorative overlays stay out of the accessibility tree, never intercept input and leave the real cursor available. Support keyboard-accessible skip and replay, cancellation, resize and cleanup. Reduced motion and skip must lead directly to the usable final layout.
 
@@ -58,7 +76,7 @@ The same content and controls must remain available without the animation. Test 
 ## After construction
 
 - **Portrait.** Hand off the approved study to real pointer input after the full page is built or skipped. Remain still when idle. Touch must preserve scrolling and avoid persistent hover.
-- **Visitor cursor.** A small dot follows the real pointer with gentle easing. Give links a restrained change of size or shape. Any tool treatment ends with construction. Simulated designers never drive this cursor. Preserve the real hit point, native text selection, keyboard focus and platform cursors when custom rendering is unavailable or inappropriate.
+- **Visitor cursor.** A small circular dot tracks the real pointer. A tapered tail extends opposite movement with speed and contracts at rest. Links and buttons take priority with a larger circle that compresses briefly on press. Simulated designers never drive this cursor. Use only one visitor pointer during hover, press and slider capture, including nested controls and SVGs. Preserve the real hit point, native text selection, keyboard focus and platform cursors when custom rendering is unavailable or inappropriate.
 - **Scroll and navigation.** Establish one visual connection per chapter change, such as a thumbnail becoming the next story's opening image. Let an image settle before asking the reader to absorb text. Avoid repeated entrance effects. Do not trap scrolling, delay navigation for a transition or take over back/forward, anchors or focus.
 
 ### Interactive backgrounds and decorative motion

@@ -1,0 +1,88 @@
+.panel {
+  color: var(--secondary);
+  font: 400 var(--text-caption)/1.5 var(--font-technical);
+  letter-spacing: normal;
+  margin-block: var(--spacing-md);
+}
+
+.panel summary {
+  cursor: pointer;
+  color: var(--foreground);
+  min-height: var(--spacing-control);
+  padding-block: .8em;
+}
+
+.panel > summary {
+  font-size: var(--text-label);
+  font-weight: 500;
+}
+
+.panel summary::marker { color: var(--mint); }
+.panel p { margin-block: var(--spacing-sm) var(--spacing-md); }
+.panel p:empty { margin: 0; }
+
+.controls {
+  min-width: 0;
+  background: var(--surface);
+  padding-inline: var(--spacing-md);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.controls > details + details { border-top: var(--border-width) solid var(--border); }
+
+.grid {
+  display: grid;
+  gap: var(--spacing-md) var(--spacing-lg);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  align-items: end;
+  padding-block: var(--spacing-sm) var(--spacing-md);
+}
+
+.grid label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--spacing-xs);
+  align-items: center;
+  min-width: 0;
+}
+
+.grid span {
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid input,
+.grid select {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--spacing-control);
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.grid select {
+  color: var(--foreground);
+  background: var(--background);
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--secondary);
+  padding-inline: var(--spacing-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  padding-bottom: var(--spacing-md);
+}
+
+.grid :disabled { cursor: default; }
+.controls:disabled .grid { opacity: var(--opacity-disabled); }
+
+.palette { min-width: 0; }
+.palette .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.palette .grid input { grid-column: auto; width: var(--spacing-control); }
+.palette .grid button { color: var(--mint); cursor: pointer; text-decoration: underline; }
+.palette .actions label { display: flex; align-items: center; gap: var(--spacing-sm); }
+.palette input { accent-color: var(--accent); }

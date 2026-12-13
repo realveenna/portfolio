@@ -1,0 +1,118 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: var(--z-overlay);
+  font: 400 var(--text-caption)/1.5 var(--font-technical);
+  letter-spacing: normal;
+  --ink: var(--indicator-colour, var(--accent));
+  color: light-dark(color-mix(in srgb, var(--ink) 52%, black),
+    color-mix(in srgb, var(--ink) 85%, white));
+}
+
+.selection, .cursor, .caret {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+.caret {
+  display: none;
+  width: var(--focus-width);
+  background: var(--ink);
+  box-shadow: 0 0 0 var(--border-width) currentColor;
+}
+
+.caret[data-active="true"] {
+  display: block;
+  animation: blink .84s steps(1, end) infinite;
+}
+
+[data-paused] .caret { animation-play-state: paused; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  65% { opacity: 0; }
+}
+
+.selection {
+  outline: var(--border-width) solid currentColor;
+}
+
+/* Extend both pairs of edges to the stage boundary. */
+.selection::before, .selection::after {
+  content: "";
+  position: absolute;
+  opacity: .85;
+}
+
+.selection::before {
+  inset: -100vh 0;
+  border-inline: var(--border-width) dashed;
+}
+
+.selection::after {
+  inset: 0 -100vw;
+  border-block: var(--border-width) dashed;
+}
+
+.selection i {
+  position: absolute;
+  width: var(--spacing-sm);
+  aspect-ratio: 1;
+  background: var(--ink);
+  border: var(--border-width) solid;
+  translate: -50% -50%;
+  z-index: 1;
+}
+
+.selection i:nth-child(even) { left: 100%; }
+.selection i:nth-child(n+3) { top: 100%; }
+
+.readout, .cursor span {
+  position: absolute;
+  white-space: nowrap;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+}
+
+.readout {
+  bottom: calc(100% + var(--spacing-md));
+  translate: -50% 0;
+  color: white;
+  background: color-mix(in srgb, var(--ink) 30%, black);
+  border: var(--border-width) solid var(--ink);
+}
+
+.cursor {
+  color: var(--tool-colour, var(--mint));
+  filter: drop-shadow(0 0 1px light-dark(black, white)) drop-shadow(var(--shadow-sm));
+}
+
+.cursor svg { display: block; }
+.cursor path { display: none; }
+.cursor[data-tool="pointer"] .pointer,
+.cursor[data-tool="draw"] .draw,
+.cursor[data-tool="resize"] .resize,
+.cursor[data-tool="type"] .type { display: block; }
+.cursor:is([data-tool="resize"], [data-tool="type"]) svg { translate: -50% -50%; }
+.cursor[data-tool="draw"] svg { translate: -1px -23px; }
+
+.cursor span {
+  left: var(--spacing-md);
+  top: var(--spacing-md);
+  color: white;
+  background: color-mix(in srgb, var(--tool-colour, var(--mint)) 30%, black);
+  border-inline-start: 3px solid var(--tool-colour, var(--mint));
+}
+
+.cursor[data-tool="resize"] span {
+  left: auto;
+  right: calc(100% + var(--spacing-md));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay { display: none; }
+}

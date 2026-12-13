@@ -1,4 +1,5 @@
 import { Cover } from "./playground/Editorial";
+import { VisitorCursor } from "@/features/visitor-cursor/VisitorCursor";
 
 export const metadata = {
   title: "Behind the code | 2026 edition",
@@ -8,6 +9,7 @@ export const metadata = {
 export default function Home() {
   return (
     <main data-theme="dark">
+      <VisitorCursor />
       <Cover landing />
     </main>
   );

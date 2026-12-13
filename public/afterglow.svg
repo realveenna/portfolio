@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300">
+  <title>Afterglow</title>
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="80%" r="75%">
+      <stop stop-color="#d5b7ff"/><stop offset=".56" stop-color="#7050c6"/><stop offset="1" stop-color="#251c48"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#96ffdf"/><stop offset=".7" stop-color="#fffaff"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#312066" stop-opacity="0"/><stop offset="1" stop-color="#100c24"/>
+    </linearGradient>
+    <pattern id="lines" width="780" height="11" patternUnits="userSpaceOnUse">
+      <rect width="780" height="6" fill="#140f30"/>
+    </pattern>
+  </defs>
+  <rect width="780" height="300" fill="url(#sky)"/>
+  <circle cx="390" cy="172" r="133" fill="url(#sun)"/>
+  <rect y="189" width="780" height="111" fill="url(#water)"/>
+  <rect y="189" width="780" height="111" fill="url(#lines)"/>
+  <path stroke="#adffe6" stroke-width="2" d="M0 189H780"/>
+</svg>

@@ -1,0 +1,37 @@
+.skeleton {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--muted);
+}
+
+.skeleton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, var(--surface), transparent 75%);
+  opacity: .7;
+}
+
+.skeleton > div {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--focus-width);
+  transform-origin: left;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton::before {
+    animation: sweep var(--shimmer-time) linear infinite;
+  }
+}
+
+[data-paused] .skeleton::before { animation-play-state: paused; }
+
+@keyframes sweep {
+  from { transform: translateX(-75%); }
+  to { transform: translateX(75%); }
+}

@@ -42,7 +42,7 @@
   padding-block: var(--spacing-2xl);
 }
 
-.edition, .portrait figcaption, .cursors label {
+.edition, .portrait figcaption {
   font: 400 var(--text-caption)/1.5 var(--font-technical);
   letter-spacing: normal;
   display: flex;
@@ -145,22 +145,6 @@
   .print img { opacity: 1; }
 }
 
-@media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .print canvas[data-pointing] { cursor: none; }
-
-  .print canvas[data-pointing] + .pointer {
-    position: absolute;
-    pointer-events: none;
-    top: -.25rem;
-    left: -.25rem;
-    transform: translate(var(--dot-x), var(--dot-y));
-    width: .5rem;
-    height: .5rem;
-    border-radius: 50%;
-    background: var(--mint);
-    transition: transform 80ms var(--ease-standard);
-  }
-}
 
 .portrait figcaption {
   min-height: var(--spacing-control);
@@ -225,54 +209,6 @@
 .feature figcaption {
   font-size: var(--text-caption);
   color: var(--secondary);
-}
-
-.cursors {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm) var(--spacing-lg);
-  margin-block: var(--spacing-md);
-}
-
-.cursors label {
-  gap: var(--spacing-sm);
-  min-height: var(--spacing-control);
-  cursor: pointer;
-}
-
-.cursors input { accent-color: var(--mint); }
-
-.stage {
-  display: grid;
-  place-items: center;
-  flex-basis: 100%;
-  height: 13rem;
-  background: radial-gradient(var(--border) 1px, transparent 1px) center / 18px 18px var(--surface);
-}
-
-.marker {
-  display: grid;
-  place-items: center;
-  width: .5rem;
-  height: .5rem;
-  color: var(--on-mint);
-  background: var(--mint);
-  border-radius: 50%;
-  transition: transform var(--duration-slow) var(--ease-standard),
-    width var(--duration-normal), height var(--duration-normal);
-}
-
-.marker svg { display: none; }
-
-.cursors:has([value="Moving"]:checked) .marker { transform: translateX(min(20vw, 10rem)); }
-.cursors:has([value="Link"]:checked) .marker { width: 1.5rem; height: 1.5rem; }
-.cursors:has([value="Link"]:checked) svg:first-child,
-.cursors:has([value="Construction"]:checked) svg:last-child { display: block; }
-.cursors:has([value="Construction"]:checked) .marker {
-  width: 18px;
-  height: 18px;
-  background: none;
-  color: var(--mint);
 }
 
 @media (width < 64rem) {

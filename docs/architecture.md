@@ -13,6 +13,14 @@ Evolve the playground, design system, reusable UI components, animation engine a
 
 Before extracting a package, demonstrate that another project can use its public interface with its own content and defaults without importing portfolio routes, data or internal modules.
 
+## Construction across the toolkit
+
+The [permanent construction requirement](requirements.md#intentional-construction-and-formation) applies to every visual module. Keep the finished semantic layout usable on its own. Expose measurable targets and resolved styles for each part. The reusable engine supplies actions such as sizing, typing and path drawing. Effect modules own organic formation and their transition to live input. The host selects actions, coordinates simulated cursors and specifies dependencies and overlap.
+
+Provide typed configuration for cursor travel, typing cadence and pauses, construction durations and stagger, drawing speed, shimmer, media timing and reveal properties, shadow parameters and finishing duration. Expose useful controls and examples in the playground. Keep actual media readiness independent of simulated timing.
+
+Measure at layout changes, preserve wrapping and aspect ratios, batch frame updates and stop work when hidden or settled. Give each animated property one owner at a time. Replay resets every part. Completion, skip, reduced motion and cancellation must release temporary resources and converge on the same interactive result. Never require playback for access to content or controls.
+
 ## Boundaries
 - `design-system/tokens/`: CSS-first semantic tokens for colour, typography, spacing, dimensions, borders, radii, shadows, motion, breakpoints, interaction states and layering.
 - `design-system/themes/`: theme overrides.
@@ -65,16 +73,31 @@ The narrow client boundary in `app/playground/Portrait.tsx` decodes only `portra
 - `portrait/atmosphere.ts` owns a second decorative canvas. `mist.ts` layers evolving noise on a small reusable surface. Dust uses the same density envelope with depth-dependent movement. The portrait phase gates live motion. Reduced motion and coarse pointers retain a still. Hidden scenes stop scheduling frames.
 - `portrait/interaction.ts` shares a single passive pointer stream per composition. Both renderers receive position and smoothed velocity. A decaying displacement grid carries the mist and dust together. The portrait keeps independent local coordinates and recovery.
 
-## Planned motion systems
+### Card construction prototype
 
-The following are future contracts. Each system can be mounted and removed independently. The page coordinator in `features/` owns the order and passes elements, preferences and bounded parameters to reusable logic. Keep GSAP-specific work inside the engine. No module should discover portfolio content or reach into another system's timeline.
+Open **Cursor** at `/playground`. The [Card study](../features/construction/CardStudy.tsx) owns the finished design, playback controls and React lifecycle. The server renders a complete, accessible Card. Playback is opt-in. Only the playground imports this feature.
+
+Import `buildCard`, `ConstructionOverlay` and `moveCursor` from `@/animation-engine`. The engine receives elements directly. It has no knowledge of Card props, specimen content or routes.
+
+1. Centre the finished shell in a positioned stage. Mount one `ConstructionOverlay` as its sibling. Supply the overlay, cursor, selection and readout elements alongside `stage`, `card`, a plain left-to-right `heading` and ordered `steps`. [Specimen.tsx](../features/construction/Specimen.tsx) maps semantic markup to the typed `ConstructionStep` union in reading order. Each text step needs a plain text node. The engine measures grapheme ranges without changing the layout.
+2. Use `buildCard` for standalone playback. For groups, create a `prepareCard` task per card, combine cards with `orchestrate`, then combine the groups and call `playTask`. The studio supplies separate modes at each level. Convert stagger seconds to playback time by dividing by `speed`. Each card gates its elements on its shell and its finish on all elements. The media task waits for the existing image to settle and for its skeleton interval. Independent tasks can keep advancing.
+3. Use `onUpdate` for elapsed time, stage and active counts. Keep one playback handle per independently replayable comparison side. Pause and resume the clock and CSS effects together. Cancel before replacing a run or unmounting. Skip restores interaction immediately. Resize rebuilds measurements at retained progress. Reduced motion, hidden stages and teardown release overlays, observers and temporary styles.
+4. Assign `cursorId(lane)` by card and lane, independently of start order. Each tool layer inherits its own colour and optional indicator override. The six [base colours](../animation-engine/cursors/palette.ts) extend with deeper shades for larger scenes. Labels and colours belong to the overlay alone. For independent tools, call `moveCursor(timeline, cursor, { x, y, tool, duration }, position)` in a scoped GSAP context. Coordinates locate the hotspot in local CSS pixels. Tools include `pointer`, `resize`, `type` and `draw`.
+
+Shared action defaults live in `constructionDefaults`. [Studio settings](../features/construction/settings.ts) add orchestration, speed and finishing values. Reset uses those modules. JSON files contain `version: 1` and `settings`. Validate keys, bounds, steps, modes, easing and hex colour pairs before replacing state. Older exports without `palette` and `cursorLabels` receive the default palette and hidden labels. Studio changes last for the current visit.
+
+Open a Playwright CLI session at `/playground`. Use `playwright-cli -s=prototype run-code --filename=tests/construction.browser.js` for keyboard and lifecycle checks. Run `tests/comparison.browser.js` and `tests/visitor.browser.js` the same way for orchestration and pointer handoff.
+
+## Motion systems
+
+These contracts cover existing studies and future integration. Each system can be mounted and removed independently. The page coordinator in `features/` owns the order and passes elements, preferences and bounded parameters to reusable logic. Keep GSAP-specific work inside the engine. No module should discover portfolio content or reach into another system's timeline.
 
 | System | Inputs and ownership | Handoff and fallback |
 | --- | --- | --- |
 | Construction | Generic actions, timelines, simulated cursors and overlays consume measured rectangles, text and resolved tokens. The feature supplies coordinated steps. | Complete, skip and reduced motion converge on the same usable layout. Dispose guides before enabling real-pointer effects. |
 | Scroll storytelling | Chapter roots, media anchors and optional progress ranges drive a small number of local changes. Share easing with transitions. | Native scrolling and reading order always work. Pause off-screen scenes. Recalculate on resize and font readiness. |
 | Page transitions | Route composition supplies outgoing and incoming anchors, navigation state and a cancellation signal. Match one image, edge or headline across the cut. | Never block routing on media. Restore focus and scroll according to navigation intent. Cancel stale effects on interrupted navigation. Direct visits and reduced motion render immediately. |
-| Visitor cursor | Consume genuine fine-pointer coordinates and the current semantic target. Draw a small eased dot with rest, link and optional tool states in an input-transparent layer. | Keep simulated cursor coordinates separate. Restore the dot after tool use. Defer to the OS for typing, selection, forced colours, touch, unsupported input and reduced motion. |
+| Visitor cursor | Mount one `VisitorCursor` from `features/visitor-cursor` inside the themed root. Pass `CursorSettings` based on `defaultCursor`. The SVG head follows the real mouse while the filtered velocity vector shapes its tail. The frame loop sleeps at rest. | Keep simulated cursors independent. Set `data-visitor-pointer` on the document root only during custom tracking. Suppress native pointers across descendants, pseudo-elements and slider thumbs during capture. Text editing and selection, platform controls, `data-native-cursor`, forced colours, touch and reduced motion hand control back to the browser. |
 | Portrait | Receive an approved image, static alternative, crop, density, palette, drift radius and return timing. Map the real pointer into the portrait's local coordinates. | Use stable rest positions. Limit displacement to neighbouring points, settle on leave and stop drawing. Keep a static image for loading, touch, reduced motion or failure. |
 | `RhythmField` | The field owns its bar geometry and resting heights. The composition supplies the caption, orientation, styling and response settings. Map passive pointer samples into local coordinates independently of the portrait and smoke renderers. | Keep the static waveform available. Update only responding or recovering bars, stop at rest and restore the still immediately on reduced motion. |
 | Background | The independent Canvas 2D study consumes real pointer samples and local click impulses. Keep the surface decorative, isolated and input-transparent. | Fall back to a static colour field. Review performance before extending to full-page fluid, ink or metal. |

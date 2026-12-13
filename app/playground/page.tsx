@@ -6,6 +6,7 @@ import { Fragment } from "react";
 import { Colours } from "./Colours";
 import { ComponentStudies } from "./ComponentStudies";
 import { Cover, CursorStudy } from "./Editorial";
+import { CursorProvider } from "./CursorStudio";
 import { PortraitStudio } from "./portrait/PortraitStudio";
 import { Layout, Motion, Shape, Spacing, Typography } from "./Samples";
 import styles from "./playground.module.css";
@@ -36,6 +37,7 @@ const categories = [
 export default function Playground() {
   return (
     <div className={styles.playground} data-theme="system">
+      <CursorProvider>
       <header className={styles.header}>
         <div className={styles.container}>
           <div className={styles.brand}>
@@ -79,6 +81,7 @@ export default function Playground() {
           ))}
         </fieldset>
       </main>
+      </CursorProvider>
     </div>
   );
 }
