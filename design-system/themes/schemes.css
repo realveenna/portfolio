@@ -1,0 +1,38 @@
+@layer base {
+  :root,
+  [data-theme="system"] {
+    color-scheme: light dark;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  /* Resolve the compiled light-dark() values at each new theme boundary. */
+  :root,
+  [data-theme] {
+    --background: light-dark(#f7f6fc, #0c0b12);
+    --surface: light-dark(#ffffff, #15141e);
+    --muted: light-dark(#eeebf7, #221f30);
+    --border: light-dark(#dad5e9, #383449);
+    --foreground: light-dark(#1a152b, #f5f2ff);
+    --secondary: light-dark(#625b76, #b7b0cb);
+
+    --accent: light-dark(#5e3bc4, #bbabff);
+    --accent-hover: light-dark(#4f2bae, #cfc4ff);
+    --accent-active: light-dark(#40218f, #a18af9);
+    --on-accent: light-dark(#ffffff, #170e35);
+    --mint: light-dark(#086957, #a4f5d8);
+    --on-mint: light-dark(#ffffff, #062d26);
+    --focus: light-dark(#5833ce, #d1c5ff);
+
+    --success: light-dark(#146b40, #76dea0);
+    --warning: light-dark(#8a5008, #ffd187);
+    --danger: light-dark(#b6264f, #ff8fa9);
+    --info: light-dark(#2c5db2, #91b9ff);
+  }
+}

@@ -1,0 +1,43 @@
+@layer base {
+  :root {
+    --button-height: 3rem;
+    --button-padding: 1.25rem;
+    --button-gap: 0.75rem;
+    --button-icon-size: 1.125rem;
+    --button-icon-stroke: 1.75;
+    --button-radius: var(--radius-sm);
+    --button-border-width: var(--border-width);
+    --button-focus-width: var(--focus-width);
+    --button-focus-offset: var(--focus-offset);
+    --button-disabled-opacity: var(--opacity-disabled);
+    --button-transition: var(--duration-normal);
+    --button-press: 1px;
+    --button-hover-opacity: 9%;
+
+    --button-chamfer: 12px;
+    /* Unitless distance on the signature border's normalised 100-unit path. */
+    --button-highlight-length: 23;
+    --button-cycle: 1900ms;
+    --button-easing: linear;
+  }
+
+  :root,
+  [data-theme] {
+    --button-border: color-mix(in srgb, var(--secondary) 75%, transparent);
+    --button-signature-border: color-mix(in srgb, var(--mint) 73%, transparent);
+    --button-highlight: var(--mint);
+  }
+
+  .ds-button[data-size="sm"] {
+    --button-height: var(--spacing-control);
+    --button-padding: var(--spacing-md);
+    --button-gap: var(--spacing-sm);
+    --button-icon-size: var(--spacing-md);
+  }
+
+  .ds-button[data-size="lg"] {
+    --button-height: 3.5rem;
+    --button-padding: var(--spacing-lg);
+    --button-icon-size: 1.25rem;
+  }
+}

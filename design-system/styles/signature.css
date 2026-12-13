@@ -1,0 +1,113 @@
+@layer components {
+  .ds-button[data-variant="signature"] {
+    isolation: isolate;
+    color: var(--mint);
+    letter-spacing: .045em;
+  }
+
+  .ds-button [data-measure] {
+    position: absolute;
+    width: var(--button-chamfer);
+    height: var(--button-border-width);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* An exact six-edge ring before measurement and without JavaScript. */
+  .ds-button[data-variant="signature"]:where(:not(:has([data-border][d])))::before {
+    --cut: var(--button-chamfer);
+    --line: var(--button-border-width);
+    --far: calc(100% - var(--line));
+    --end: calc(100% - var(--cut));
+    --inner: calc(var(--cut) + .414214 * var(--line));
+    --opposite: calc(100% - var(--inner));
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--button-signature-border);
+    pointer-events: none;
+    clip-path: polygon(evenodd,
+      var(--cut) 0, 100% 0, 100% var(--end), var(--end) 100%, 0 100%, 0 var(--cut), var(--cut) 0,
+      var(--inner) var(--line), var(--far) var(--line), var(--far) var(--opposite),
+      var(--opposite) var(--far), var(--line) var(--far), var(--line) var(--inner), var(--inner) var(--line)
+    );
+  }
+
+  .ds-button [data-perimeter] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: -1;
+    stroke-width: var(--button-border-width);
+  }
+
+  .ds-button [data-perimeter] path {
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: miter;
+  }
+
+  /* An independent base path leaves the construction stroke available. */
+  .ds-button [data-border] {
+    stroke: var(--button-signature-border);
+    stroke-dasharray: 100;
+    stroke-dashoffset: var(--button-draw-offset, 0);
+    fill: transparent;
+    transition: fill var(--button-transition);
+  }
+
+  .ds-button [data-signal] {
+    stroke: var(--button-highlight);
+    stroke-linecap: round;
+    fill: none;
+    opacity: 0;
+    transition: opacity var(--button-transition);
+  }
+
+  .ds-button:where(:not(:disabled, [aria-disabled="true"], [data-constructing])):is(
+    :hover, :focus-visible, :active, [data-preview="hover"], [data-preview="active"], [data-preview="focus"]
+  ) [data-border] {
+    fill: color-mix(in srgb, var(--mint) var(--button-hover-opacity), transparent);
+  }
+
+  .ds-button:where(:not(:disabled, [aria-disabled="true"], [data-constructing])):is(
+    :hover, :focus-visible, :active, [data-preview="hover"], [data-preview="active"], [data-preview="focus"]
+  ) [data-signal] {
+    opacity: 1;
+  }
+
+  @keyframes ds-perimeter {
+    to { stroke-dashoffset: -100; }
+  }
+
+  /* Pausing in place lets opacity decay without snapping back to the start. */
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (forced-colors: none) {
+    .ds-button:not(:disabled, [aria-disabled="true"], [data-constructing], [data-motion="reduced"])
+      [data-signal] {
+      stroke-dasharray: var(--button-highlight-length) calc(100 - var(--button-highlight-length));
+      filter: drop-shadow(0 0 2px var(--button-highlight));
+      animation: ds-perimeter var(--button-cycle) var(--button-easing) infinite paused;
+    }
+
+    .ds-button:not([data-preview], :disabled, [aria-disabled="true"], [data-constructing], [data-motion="reduced"]):hover [data-signal] {
+      animation-play-state: running;
+    }
+  }
+
+  .ds-button:is(:disabled, [aria-disabled="true"], [data-constructing], [data-motion="reduced"])
+    [data-perimeter] path {
+    transition: none;
+  }
+
+  @media (forced-colors: active) {
+    .ds-button[data-variant="signature"]::before {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+    .ds-button [data-border] { stroke: ButtonText; }
+    .ds-button [data-signal] { stroke: Highlight; }
+    .ds-button:disabled [data-border] { stroke: GrayText; }
+  }
+}

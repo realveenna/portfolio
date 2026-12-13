@@ -1,0 +1,26 @@
+@import "./tokens/foundations.css";
+@import "./themes/schemes.css";
+@import "./tokens/buttons.css";
+@import "./styles/buttons.css";
+@import "./styles/signature.css";
+
+/* Resolve colours at the point of use, including nested theme previews. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-mint: var(--mint);
+  --color-on-mint: var(--on-mint);
+  --color-focus: var(--focus);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+}

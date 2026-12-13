@@ -1,0 +1,246 @@
+.playground {
+  background: var(--background);
+  color: var(--foreground);
+  flex: 1;
+  padding-bottom: 5rem;
+}
+
+.playground:has(input[name="theme"][value="light"]:checked) { color-scheme: light; }
+.playground:has(input[name="theme"][value="dark"]:checked) { color-scheme: dark; }
+
+.container {
+  width: min(var(--container-page), 88%);
+  margin-inline: auto;
+}
+
+.header {
+  border-bottom: var(--border-width) solid var(--border);
+  background: var(--background);
+}
+
+.header .container, .brand, .themes, .themes label, .categories > label, .name {
+  display: flex;
+  align-items: center;
+}
+
+.header .container {
+  min-height: 4.75rem;
+  justify-content: space-between;
+}
+
+.brand {
+  gap: .75rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -.04em;
+}
+
+.themes {
+  padding: var(--spacing-xs);
+  border-radius: .75rem;
+  background: var(--muted);
+}
+
+.themes label, .categories > label {
+  justify-content: center;
+  gap: var(--spacing-sm);
+  font: 400 var(--text-caption)/1.5 var(--font-technical);
+  color: var(--secondary);
+  cursor: pointer;
+  transition: color var(--duration-fast);
+}
+
+.themes label {
+  padding: .45rem .875rem;
+  border-radius: var(--radius-md);
+}
+
+.themes label:hover, .categories > label:hover, .categories > label:has(:checked) {
+  color: var(--foreground);
+}
+
+.themes label:has(:checked) {
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: var(--shadow-sm);
+  outline: var(--border-width) solid var(--secondary);
+  outline-offset: -1px;
+}
+
+.playground label:has(> input[type="radio"]:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  scroll-margin-top: var(--spacing-md);
+  min-width: 0;
+}
+
+.categories > label {
+  padding: 1.35rem 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  z-index: var(--z-base);
+}
+
+.categories > label:has(:checked) {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+
+@media (forced-colors: active) {
+  .categories > label:not(:has(:checked)) { border-color: Canvas; }
+  .categories > label:has(:checked) { border-color: Highlight; }
+
+  /* Preserve the colour sample itself, leaving its label and controls adaptive. */
+  .fill { forced-color-adjust: none; }
+}
+
+.categories > section {
+  display: none;
+  order: 1;
+  min-width: 0;
+  flex: 0 0 100%;
+  border-top: var(--border-width) solid var(--border);
+  padding-top: 2.25rem;
+}
+
+.categories > label:has(:checked) + section {
+  display: block;
+}
+
+.categories :where(h2) {
+  font-size: var(--text-heading);
+  font-weight: 500;
+  line-height: var(--text-heading--line-height);
+  letter-spacing: var(--text-heading--letter-spacing);
+  margin-bottom: 1.25rem;
+}
+
+.categories [data-component="Stack"] > h2 {
+  margin-bottom: 0;
+}
+
+.categories > section > h2:not(:first-child), .colours > div + div {
+  margin-top: 2.5rem;
+}
+
+.colours { position: relative; }
+.format {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.format select {
+  appearance: none;
+  cursor: pointer;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border);
+  padding: .45rem 2rem .45rem .875rem;
+  font: 500 .8125rem var(--font-mono);
+}
+
+.format svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: .65rem;
+  pointer-events: none;
+}
+
+.swatches {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--spacing-md);
+}
+
+.swatches button {
+  width: 100%;
+  text-align: left;
+  border-radius: var(--radius-lg);
+}
+
+.swatches button:enabled { cursor: copy; }
+
+.fill {
+  display: block;
+  height: clamp(6rem, 10vw, 9rem);
+  border-radius: var(--radius-lg);
+  outline: var(--border-width) solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  outline-offset: -1px;
+}
+
+.name {
+  justify-content: space-between;
+  margin: .875rem .125rem .2rem;
+  font-weight: 550;
+  letter-spacing: -.02em;
+}
+
+.name span::first-letter { text-transform: uppercase; }
+.name svg { color: var(--secondary); }
+.swatches button:enabled:is(:hover, :focus-visible) .name svg { color: var(--foreground); }
+.swatches button:enabled:is(:hover, :focus-visible) .fill { outline-color: var(--foreground); }
+
+.swatches code {
+  display: block;
+  font-size: .8125rem;
+  line-height: 1.5;
+  margin-inline: .125rem;
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.notice:not(:empty) {
+  position: fixed;
+  bottom: var(--spacing-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--foreground);
+  color: var(--background);
+  padding: .75rem var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: var(--text-label);
+  box-shadow: var(--shadow-md);
+  z-index: var(--z-overlay);
+}
+
+@media (width < 64rem) {
+  .container { width: 92%; }
+  .swatches {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--spacing-lg);
+  }
+  .swatches:has(li:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 76rem) {
+  .categories > label { flex: 1 0 33.333%; font-size: var(--text-caption); padding-block: var(--spacing-md); }
+}
+
+@media (width < 40rem) {
+  .container { width: calc(100% - 2.5rem); }
+  .header .container { min-height: 4.25rem; }
+  .brand { font-size: 1rem; gap: var(--spacing-sm); }
+  .brand svg { width: 26px; }
+  .themes label { width: 2.25rem; height: 2.25rem; padding: 0; }
+  .themes label span { position: absolute; clip-path: inset(50%); }
+  .categories > label { flex-direction: column; font-size: .6875rem; padding-block: .75rem; }
+  .categories > label { text-align: center; min-width: 0; }
+  .categories > section { padding-top: var(--spacing-lg); }
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .name { font-size: var(--text-label); }
+  .swatches code { font-size: var(--text-caption); }
+  .fill { height: 6.5rem; }
+}

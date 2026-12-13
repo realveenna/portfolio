@@ -1,0 +1,69 @@
+/* Keep the full scale available for CSS consumers and runtime inspection. */
+@theme static {
+  --font-body: var(--font-space-grotesk, system-ui), sans-serif;
+  --font-heading: var(--font-space-grotesk, system-ui), sans-serif;
+  --font-signature: var(--font-michroma, system-ui), sans-serif;
+  --font-technical: var(--font-geist-mono, ui-monospace), monospace;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-technical);
+
+  --text-display: clamp(2.5rem, 1.75rem + 3.5vw, 4.5rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.04em;
+  --text-heading: clamp(1.375rem, 1.125rem + 1vw, 1.875rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.025em;
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: -0.005em;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.45;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-control: 2.75rem;
+  --container-page: 72rem;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.14);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  :root {
+    --border-width: 1px;
+    --focus-width: 2px;
+    --focus-offset: 3px;
+    --opacity-disabled: 0.5;
+    --duration-fast: 120ms;
+    --duration-normal: 200ms;
+    --duration-slow: 400ms;
+    --z-base: 0;
+    --z-raised: 10;
+    --z-overlay: 20;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-fast: 0ms;
+      --duration-normal: 0ms;
+      --duration-slow: 0ms;
+    }
+  }
+}
